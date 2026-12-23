@@ -9,6 +9,8 @@
 :root{--bg:#f4f5f8;--panel:#fff;--ink:#1d283a;--muted:#68758a;--line:#dce2ec;--brand:#254a65;--hot:#e45d38;--dark:#192d40;--success:#347d5d;--focus:#4676a3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled,select:disabled,input:disabled{cursor:not-allowed;opacity:.55}button{border:1px solid var(--line);color:var(--ink);background:white;border-radius:11px;padding:10px 14px;font-weight:650}button:hover:not(:disabled){background:#f0f4f8}button.primary{background:var(--hot);border-color:var(--hot);color:#fff;box-shadow:0 5px 14px #e45d3830}button.primary:hover:not(:disabled){background:#c94d2b}button.danger{color:#a63d30}button.small{font-size:13px;padding:7px 11px}header{background:white;border-bottom:1px solid var(--line)}.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:19px 28px;gap:14px}.brand{display:flex;align-items:center;gap:10px}.mark{background:var(--brand);border-radius:13px;width:38px;height:38px;display:grid;place-items:center;position:relative}.mark::after{content:"";height:11px;width:11px;border-radius:50%;background:#ff805c;box-shadow:0 0 0 5px #ffffff22}.brand b{font-size:20px;letter-spacing:-.7px}.local{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:7px}.local::before{content:"";height:8px;width:8px;background:var(--success);border-radius:50%}main{max-width:1180px;margin:auto;padding:30px 28px 56px}.intro{margin:0 0 22px}.intro h1{font-size:31px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.workspace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:0 7px 24px #20334908}.config{padding:22px}.config h2,.library h2{margin:0;font-size:18px;letter-spacing:-.35px}.config h2{margin-bottom:15px}.choice{display:flex;align-items:center;gap:12px;padding:13px 10px;border-top:1px solid #e8edf3;cursor:pointer;user-select:none}.choice:first-of-type{border-top:0}.choice input{accent-color:var(--brand);height:20px;width:20px;flex:none;margin:0}.choice .source-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#ecf2f7;color:var(--brand);font-size:17px}.choice span:last-child{flex:1}.choice b{display:block;font-weight:650}.choice small{display:block;font-size:12px;color:var(--muted);margin-top:1px}.field{margin-top:16px}.field label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin-bottom:5px}.field select{width:100%;background:white;border:1px solid var(--line);border-radius:9px;padding:10px}.system{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;color:var(--muted)}.system input{accent-color:var(--brand)}.tip{font-size:12px;color:var(--muted);margin:12px 0 0}.recorder{padding:20px;min-width:0;display:flex;flex-direction:column}.recorder-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}.recorder-header h2{margin:0;font-size:16px}.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tag::before{content:"";height:9px;width:9px;background:#a6b4c4;border-radius:50%}.tag.recording{color:#b63835}.tag.recording::before{background:#e54f47;box-shadow:0 0 0 4px #e54f4720}.tag.paused::before{background:#d59a27}.preview{border-radius:13px;background:linear-gradient(145deg,#233b52,#152737);display:grid;place-items:center;position:relative;overflow:hidden;min-height:260px;aspect-ratio:16/9}.preview video,.preview canvas{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;background:#111}.preview audio{width:min(90%,430px);position:relative}.preview [hidden], [hidden]{display:none!important}.placeholder{text-align:center;padding:24px 14px;color:#dfe9f3}.monitor{width:90px;height:62px;border:2px solid #b9cfe6;border-radius:8px;margin:0 auto 22px;position:relative;display:grid;place-items:center}.monitor:after{content:"";position:absolute;bottom:-10px;height:2px;width:38px;background:#b9cfe6;left:24px}.monitor span{height:20px;width:20px;border:2px solid #f6a18b;border-radius:50%}.placeholder strong{font-size:19px;display:block;color:white}.placeholder p{font-size:13px;color:#b8cadb;margin:5px auto 0;max-width:310px}.recording-controls{margin-top:17px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:26px;letter-spacing:-.8px;margin-right:auto}.record-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-right:7px}.notice{padding:11px 13px;border-radius:10px;background:#eff5fa;color:#41566c;font-size:13px;margin-top:14px;overflow-wrap:anywhere}.notice.error{background:#fff1ec;color:#a03b2a}.notice.success{background:#e9f6ee;color:#236946}.library{margin-top:22px;padding:22px}.library-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.library-header p{margin:4px 0 0;color:var(--muted);font-size:13px}.empty{padding:26px 10px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:11px}.record{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0;gap:10px;border-top:1px solid var(--line)}.record:first-child{border-top:none}.record-title{font-weight:650;overflow-wrap:anywhere}.record-meta{color:var(--muted);font-size:12px;margin-top:3px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.review{display:flex;align-items:center;gap:8px;padding:12px 0 0}.review input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:9px}.audio-level{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font-size:12px}.meter{height:7px;background:#e4ebf1;border-radius:5px;flex:1;overflow:hidden}.meter>i{height:100%;width:0;background:#4eac86;display:block}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.top{padding:14px 18px}main{padding:22px 15px}.recorder{padding:14px}.preview{min-height:190px}.config{padding:17px}.library{padding:15px}.record{grid-template-columns:1fr}.actions{justify-content:flex-start}.local{font-size:11px}.intro h1{font-size:26px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.field input[type=file]{display:block;width:100%;max-width:100%;font-size:12px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fafbfc}.field input[type=file]::file-selector-button{padding:6px 8px;margin-right:7px;color:var(--brand);font-weight:650;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}.background-note{font-size:11px;line-height:1.5;margin:6px 0 0;color:var(--muted)}.bg-swatch{border:1px solid var(--line);border-radius:8px;width:100%;height:62px;object-fit:cover;display:block;margin-top:7px;background:#eef2f6}
 </style>
 </head>
 <body>
@@ -23,6 +25,7 @@
 <label class="choice"><input id="mic" type="checkbox" checked><span class="source-icon" aria-hidden="true">♩</span><span><b>Microphone</b><small>Speak while recording</small></span></label>
 <label class="system"><input id="systemAudio" type="checkbox">Include shared screen/tab audio</label>
 <div class="field" id="cameraField" hidden><label for="cameraDevice">Camera device</label><select id="cameraDevice"><option value="">Default camera</option></select></div>
+<div class="field" id="backgroundField" hidden><label for="background">Camera background</label><select id="background"><option value="none">None (original room)</option><option value="blur">Blur background</option><option value="studio">Studio blue</option><option value="warm">Warm neutral</option><option value="green">Green screen</option><option value="image">Use my own image</option></select><div id="backgroundImageField" hidden><label for="backgroundImage" style="margin-top:10px">Choose background image</label><input id="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp"><img id="backgroundThumb" class="bg-swatch" alt="Selected background" hidden></div><p class="background-note" id="backgroundNote" hidden>Background effects use local AI processing. The model downloads on first use.</p></div>
 <div class="field" id="micField"><label for="micDevice">Microphone device</label><select id="micDevice"><option value="">Default microphone</option></select></div>
 <div class="field" id="cornerField" hidden><label for="corner">Camera position</label><select id="corner"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></div>
 <div class="audio-level" id="audioLevel" hidden><span>Mic input</span><span class="meter"><i id="meter"></i></span></div>
@@ -52,9 +55,10 @@
 <script>
 'use strict';
 const $ = id=>document.getElementById(id);
-const ui = Object.fromEntries(['screen','camera','mic','systemAudio','cameraField','cameraDevice','micField','micDevice','cornerField','corner','audioLevel','meter','status','placeholder','placeholderTitle','placeholderText','liveVideo','composite','playback','audioPlayback','timer','start','pause','mute','stop','new','review','recordingName','download','notice','recordings','refresh','libraryInfo'].map(id=>[id,$(id)]));
-const choices=[ui.screen,ui.camera,ui.mic,ui.systemAudio,ui.cameraDevice,ui.micDevice,ui.corner];
+const ui = Object.fromEntries(['screen','camera','mic','systemAudio','cameraField','cameraDevice','backgroundField','background','backgroundImageField','backgroundImage','backgroundThumb','backgroundNote','micField','micDevice','cornerField','corner','audioLevel','meter','status','placeholder','placeholderTitle','placeholderText','liveVideo','composite','playback','audioPlayback','timer','start','pause','mute','stop','new','review','recordingName','download','notice','recordings','refresh','libraryInfo'].map(id=>[id,$(id)]));
+const choices=[ui.screen,ui.camera,ui.mic,ui.systemAudio,ui.cameraDevice,ui.micDevice,ui.corner,ui.background,ui.backgroundImage];
 let state='ready',active=null,current=null,reviewUrl=null,recordings=[],db=null,dbUnavailable=false,savingTitle=false;
+let customBackground=null,backgroundObjectUrl=null,backgroundLoadId=0;
 const media = navigator.mediaDevices;
 const supported = !!(window.MediaRecorder && media);
 const formatTime = s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};
@@ -65,7 +69,9 @@ function updateSourceUI(){
   choices.forEach(el=>el.disabled=locked);
   ui.systemAudio.disabled=locked||!ui.screen.checked;
   ui.cameraField.hidden=!ui.camera.checked;ui.micField.hidden=!ui.mic.checked;ui.cornerField.hidden=!(ui.camera.checked&&ui.screen.checked);
-  ui.start.disabled=locked||!supported||!(ui.screen.checked||ui.camera.checked||ui.mic.checked);
+  const effect=ui.camera.checked&&ui.background.value&&ui.background.value!=='none';
+  ui.backgroundField.hidden=!ui.camera.checked;ui.backgroundNote.hidden=!effect;ui.backgroundImageField.hidden=!(effect&&ui.background.value==='image');
+  ui.start.disabled=locked||!supported||!(ui.screen.checked||ui.camera.checked||ui.mic.checked)||(ui.camera.checked&&ui.background.value==='image'&&!customBackground);
 }
 function setState(next){
   state=next;const running=['recording','paused'].includes(state),busy=['starting','stopping'].includes(state);
@@ -97,7 +103,7 @@ async function devices(){
   }catch{}
 }
 function options(){
-  return {screen:ui.screen.checked,camera:ui.camera.checked,mic:ui.mic.checked,systemAudio:ui.screen.checked&&ui.systemAudio.checked,corner:ui.corner.value,cameraId:ui.cameraDevice.value,micId:ui.micDevice.value}
+  return {screen:ui.screen.checked,camera:ui.camera.checked,mic:ui.mic.checked,systemAudio:ui.screen.checked&&ui.systemAudio.checked,corner:ui.corner.value,cameraId:ui.cameraDevice.value,micId:ui.micDevice.value,background:ui.camera.checked?(ui.background.value||'none'):'none'}
 }
 function audioConstraint(id){return {echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(id?{deviceId:{exact:id}}:{})}}
 function videoConstraint(id){return {width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30},...(id?{deviceId:{exact:id}}:{})}}
@@ -105,24 +111,108 @@ function elapsed(a){return a.accumulated+(state==='recording'?performance.now()-
 function updateTimer(){if(active)ui.timer.textContent=formatTime(elapsed(active)/1000)}
 function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else{ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}}
 function drawCover(ctx,video,x,y,w,h){
- const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+ const vw=video.videoWidth||video.naturalWidth||video.width,vh=video.videoHeight||video.naturalHeight||video.height;if(!vw||!vh)return;
  const s=Math.max(w/vw,h/vh),sw=w/s,sh=h/s;
  ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,x,y,w,h)
 }
+
+async function selectBackgroundImage(){
+  const id=++backgroundLoadId,file=ui.backgroundImage.files?.[0];
+  customBackground=null;ui.backgroundThumb.hidden=true;ui.backgroundThumb.removeAttribute('src');
+  if(backgroundObjectUrl){URL.revokeObjectURL(backgroundObjectUrl);backgroundObjectUrl=null;}
+  updateSourceUI();if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024){message('Choose a JPEG, PNG, or WebP background under 20 MB.','error');ui.backgroundImage.value='';return}
+  const url=URL.createObjectURL(file),image=new Image();
+  try{
+    image.src=url;await image.decode();if(id!==backgroundLoadId){URL.revokeObjectURL(url);return}
+    if(!image.naturalWidth||!image.naturalHeight)throw new Error('Invalid image');
+    customBackground=image;backgroundObjectUrl=url;ui.backgroundThumb.src=url;ui.backgroundThumb.hidden=false;
+    message('Custom background ready. It will be applied to your camera in the recording.','success');
+  }catch{URL.revokeObjectURL(url);if(id===backgroundLoadId)message('Could not read that image. Try another JPEG, PNG, or WebP.','error')}
+  updateSourceUI();
+}
+function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+async function loadSegmentationModel(){
+  // Download the pinned engine only when a virtual background is selected.
+  const cdn='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
+  const mod=await import(cdn+'/vision_bundle.mjs');
+  const vision=await mod.FilesetResolver.forVisionTasks(cdn+'/wasm');
+  const model='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/latest/selfie_segmenter_landscape.tflite';
+  const common={runningMode:'VIDEO',outputCategoryMask:false,outputConfidenceMasks:true};
+  // CPU avoids texture readback and works on systems without a suitable GPU.
+  return mod.ImageSegmenter.createFromOptions(vision,{...common,baseOptions:{modelAssetPath:model,delegate:'CPU'}});
+}
+async function createBackgroundRenderer(a,video){
+  const effect=a.opts.background;
+  if(effect==='image'&&!customBackground)throw new Error('Choose a background image before recording.');
+  message('Loading the virtual background model. Your camera frames remain on this device.');
+  let model;
+  try{model=await loadSegmentationModel()}catch(e){throw new Error('Could not load the virtual background model. Check your internet connection, or choose None to record without an effect.')}
+  a.segmenter=model;
+  const vw=video.videoWidth||1280,vh=video.videoHeight||720,s=Math.min(1,960/vw,540/vh);
+  const w=Math.max(2,Math.floor(vw*s/2)*2),h=Math.max(2,Math.floor(vh*s/2)*2);
+  const output=makeCanvas(w,h),foreground=makeCanvas(w,h),mask=makeCanvas(1,1);
+  const out=output.getContext('2d',{alpha:false}),fg=foreground.getContext('2d'),mc=mask.getContext('2d');
+  let last=-Infinity,maskPixels=null,ready=false;
+  const photo=customBackground;
+  function render(force=false){
+    const now=performance.now();if(!force&&now-last<70)return output;
+    if(video.readyState!==undefined&&video.readyState<2){if(!ready)throw new Error('The camera is not ready yet. Try recording again.');return output}
+    last=now;
+    model.segmentForVideo(video,now,result=>{
+      // Selfie segmentation masks are background (0) and person (1).
+      const person=result.confidenceMasks?.[1];if(!person)throw new Error('No person mask was returned');
+      const values=person.getAsFloat32Array();
+      if(mask.width!==person.width||mask.height!==person.height||!maskPixels){
+        mask.width=person.width;mask.height=person.height;maskPixels=mc.createImageData(person.width,person.height);
+      }
+      for(let i=0;i<values.length;i++){const p=Math.max(0,Math.min(1,(values[i]-.30)/.42));maskPixels.data[i*4+3]=Math.round(p*p*(3-2*p)*255)}
+      mc.putImageData(maskPixels,0,0);
+      out.fillStyle='#172c3e';out.fillRect(0,0,w,h);
+      if(effect==='blur'){
+        out.save();out.filter='blur(18px)';drawCover(out,video,-32,-32,w+64,h+64);out.restore();
+      }else if(effect==='image'){
+        drawCover(out,photo,0,0,w,h);
+      }else if(effect==='green'){
+        out.fillStyle='#00b140';out.fillRect(0,0,w,h);
+      }else{
+        const gradient=out.createLinearGradient(0,0,w,h);
+        if(effect==='warm'){gradient.addColorStop(0,'#e9e0d3');gradient.addColorStop(1,'#b6a38d')}
+        else{gradient.addColorStop(0,'#2c526d');gradient.addColorStop(1,'#10283e')}
+        out.fillStyle=gradient;out.fillRect(0,0,w,h);
+      }
+      fg.globalCompositeOperation='source-over';fg.clearRect(0,0,w,h);drawCover(fg,video,0,0,w,h);
+      fg.globalCompositeOperation='destination-in';fg.drawImage(mask,0,0,w,h);fg.globalCompositeOperation='source-over';out.drawImage(foreground,0,0);
+      ready=true;
+    });
+    if(!ready)throw new Error('Virtual background processing did not start.');
+    return output;
+  }
+  render(true);return {render,canvas:output};
+}
 async function buildComposite(a,screen,cam,corner){
-  a.screenVideo=makeVideo(screen);a.camVideo=makeVideo(cam);
-  await Promise.all([a.screenVideo.play(),a.camVideo.play()]);
-  const canvas=ui.composite;let w=a.screenVideo.videoWidth||1280,h=a.screenVideo.videoHeight||720;
+  if(screen)a.screenVideo=makeVideo(screen);
+  a.camVideo=makeVideo(cam);
+  await Promise.all([a.screenVideo?.play(),a.camVideo.play()]);
+  if(a.opts.background&&a.opts.background!=='none')a.effect=await createBackgroundRenderer(a,a.camVideo);
+  const canvas=ui.composite,base=a.screenVideo||a.camVideo;
+  let w=base.videoWidth||1280,h=base.videoHeight||720;
   const scale=Math.min(1,1920/w,1080/h);w=Math.max(2,Math.floor(w*scale/2)*2);h=Math.max(2,Math.floor(h*scale/2)*2);canvas.width=w;canvas.height=h;
   const ctx=canvas.getContext('2d',{alpha:false});
   const draw=()=>{
-    ctx.fillStyle='#101820';ctx.fillRect(0,0,w,h);const sw=a.screenVideo.videoWidth,sh=a.screenVideo.videoHeight;
+    const cameraFrame=a.effect?a.effect.render():a.camVideo;
+    ctx.fillStyle='#101820';ctx.fillRect(0,0,w,h);
+    if(!screen){drawCover(ctx,cameraFrame,0,0,w,h);return}
+    const sw=a.screenVideo.videoWidth,sh=a.screenVideo.videoHeight;
     if(sw&&sh){const fit=Math.min(w/sw,h/sh),dw=sw*fit,dh=sh*fit;ctx.drawImage(a.screenVideo,(w-dw)/2,(h-dh)/2,dw,dh)}
     const size=Math.min(w*.20,h*.27),margin=Math.max(12,Math.round(w*.018)),x=corner.endsWith('left')?margin:w-size-margin,y=corner.startsWith('top')?margin:h-size-margin;
-    ctx.save();roundedRect(ctx,x,y,size,size,Math.min(size*.2,24));ctx.clip();drawCover(ctx,a.camVideo,x,y,size,size);ctx.restore();
+    ctx.save();roundedRect(ctx,x,y,size,size,Math.min(size*.2,24));ctx.clip();drawCover(ctx,cameraFrame,x,y,size,size);ctx.restore();
     ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(2,w*.002);roundedRect(ctx,x,y,size,size,Math.min(size*.2,24));ctx.stroke();ctx.restore();
   };
-  draw();a.drawInterval=setInterval(draw,1000/30);a.composited=canvas.captureStream(30);ui.composite.hidden=false;
+  draw();a.drawInterval=setInterval(()=>{try{draw()}catch(e){
+    clearInterval(a.drawInterval);a.error='Virtual background or compositing stopped: '+e.message;
+    if(active===a&&['recording','paused'].includes(state))stop();
+  }},1000/30);a.composited=canvas.captureStream(30);ui.composite.hidden=false;
   return a.composited.getVideoTracks()[0];
 }
 function chooseMime(hasVideo){
@@ -154,6 +244,7 @@ async function createAudio(a){
 function cleanup(a){
   if(!a||a.cleaned)return;a.cleaned=true;
   clearInterval(a.timer);clearInterval(a.drawInterval);clearInterval(a.meterInterval);
+  if(a.segmenter){try{a.segmenter.close()}catch{}a.segmenter=null}
   [a.screen,a.camera,a.mic,a.composited,a.mixedAudio,a.output].filter(Boolean).forEach(s=>s.getTracks().forEach(t=>t.stop()));
   for(const v of [a.screenVideo,a.camVideo])if(v){v.pause();v.srcObject=null}
   if(a.audioContext&&a.audioContext.state!=='closed')a.audioContext.close().catch(()=>{});
@@ -169,6 +260,7 @@ function friendlyError(e){
 async function begin(){
   if(state!=='ready'||!supported)return;
   const opts=options();if(!(opts.screen||opts.camera||opts.mic))return;
+  if(opts.camera&&opts.background==='image'&&!customBackground){message('Choose your own background image first.','error');return}
   if(opts.screen&&!media.getDisplayMedia){message('Screen capture is unavailable in this browser. Open ClearCapture in Chrome or Edge.','error');return}
   resetPreview();ui.timer.textContent='00:00';setState('starting');message('Approve the requested screen, camera, and microphone permissions to begin.');
   const a={opts,chunks:[],accumulated:0,startedAt:0,cleaned:false};active=a;
@@ -178,7 +270,7 @@ async function begin(){
     if(opts.camera)a.camera=await media.getUserMedia({video:videoConstraint(opts.cameraId),audio:false});
     if(opts.mic)a.mic=await media.getUserMedia({audio:audioConstraint(opts.micId),video:false});
     const video=[];
-    if(a.screen&&a.camera){if(!ui.composite.captureStream)throw new Error('Video compositing is unavailable in this browser. Try screen-only or camera-only.');video.push(await buildComposite(a,a.screen,a.camera,opts.corner));}
+    if(a.camera&&(a.screen||(opts.background&&opts.background!=='none'))){if(!ui.composite.captureStream)throw new Error('Video compositing is unavailable in this browser. Try screen-only or camera-only.');video.push(await buildComposite(a,a.screen,a.camera,opts.corner));}
     else if(a.screen||a.camera){const stream=a.screen||a.camera;video.push(...stream.getVideoTracks());ui.liveVideo.srcObject=stream;ui.liveVideo.hidden=false;await ui.liveVideo.play()}
     const audio=await createAudio(a);
     if(!video.length&&!audio.length)throw new Error('No active recording tracks were available.');
@@ -195,7 +287,7 @@ async function begin(){
     if([a.screen,a.camera,a.mic].filter(Boolean).some(s=>s.getTracks().some(t=>t.readyState==='ended')))throw new Error('A selected source disconnected before recording began.');
     a.recorder.start(1000);a.startedAt=performance.now();setState('recording');a.timer=setInterval(updateTimer,250);
     const caveat=opts.systemAudio&&!a.screen?.getAudioTracks().length?' Shared audio was unavailable for the selected screen/tab.':'';
-    message('Recording. Pause or stop whenever you are ready.'+caveat);devices();
+    message('Recording. Pause or stop whenever you are ready.'+(a.effect?' Camera background is active.':'')+caveat);devices();
   }catch(e){cleanup(a);active=null;resetPreview();setState('ready');message(friendlyError(e),'error')}
 }
 function pauseResume(){
@@ -247,7 +339,7 @@ function tx(mode,action){
 }
 function saveRecord(r){return tx('readwrite',s=>s.put(r))}
 async function loadRecords(){try{if(!db)db=await openDB();const list=await tx('readonly',s=>s.getAll());const merged=new Map(list.map(r=>[r.id,r]));for(const r of recordings)if(!merged.has(r.id))merged.set(r.id,r);recordings=[...merged.values()].sort((a,b)=>b.createdAt-a.createdAt);dbUnavailable=false}catch{dbUnavailable=true;ui.libraryInfo.textContent='Browser storage unavailable. Recordings last only until this page closes.'}renderLibrary()}
-function sourceLabel(r){return [r.sources.screen?'Screen':'',r.sources.camera?'Camera':'',r.sources.mic?'Mic':'',r.sources.systemAudio?'Shared audio requested':''].filter(Boolean).join(' + ')}
+function sourceLabel(r){return [r.sources.screen?'Screen':'',r.sources.camera?'Camera':'',r.sources.background&&r.sources.background!=='none'?'Background':'',r.sources.mic?'Mic':'',r.sources.systemAudio?'Shared audio requested':''].filter(Boolean).join(' + ')}
 function button(label,fn,cls='small'){const el=document.createElement('button');el.textContent=label;el.className=cls;el.onclick=fn;return el}
 function renderLibrary(){
   ui.recordings.replaceChildren();
@@ -267,6 +359,7 @@ async function rename(){
   const renamed={...current,title};current=renamed;recordings=recordings.map(r=>r.id===renamed.id?renamed:r);savingTitle=true;try{await saveRecord(renamed)}catch{message('Name updated for this session only; browser storage is unavailable.','error')}finally{savingTitle=false;renderLibrary()}
 }
 for(const el of choices)el.addEventListener('change',updateSourceUI);
+ui.backgroundImage.addEventListener('change',selectBackgroundImage);
 ui.start.onclick=()=>{begin();renderLibrary()};ui.pause.onclick=pauseResume;ui.stop.onclick=stop;ui.mute.onclick=toggleMic;
 ui.new.onclick=()=>{current=null;resetPreview();ui.timer.textContent='00:00';setState('ready');message('Choose your sources to begin.');renderLibrary()};
 ui.recordingName.onchange=rename;ui.download.onclick=async()=>{if(!current)return;await rename();if(current)download(current)};

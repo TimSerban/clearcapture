@@ -11,6 +11,8 @@
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.top{padding:14px 18px}main{padding:22px 15px}.recorder{padding:14px}.preview{min-height:190px}.config{padding:17px}.library{padding:15px}.record{grid-template-columns:1fr}.actions{justify-content:flex-start}.local{font-size:11px}.intro h1{font-size:26px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 .field input[type=file]{display:block;width:100%;max-width:100%;font-size:12px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fafbfc}.field input[type=file]::file-selector-button{padding:6px 8px;margin-right:7px;color:var(--brand);font-weight:650;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}.background-note{font-size:11px;line-height:1.5;margin:6px 0 0;color:var(--muted)}.bg-swatch{border:1px solid var(--line);border-radius:8px;width:100%;height:62px;object-fit:cover;display:block;margin-top:7px;background:#eef2f6}
+
+.bg-library{display:flex;flex-direction:column;gap:7px;margin:7px 0}.bg-item{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px;background:#fff}.bg-item.selected{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:#f1f6fa}.bg-pick{padding:0;border:0;overflow:hidden;border-radius:5px;background:#dce3eb;line-height:0;display:block;height:46px;width:66px}.bg-pick img{width:100%;height:100%;object-fit:cover}.bg-name{font-size:11px;line-height:1.3;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.bg-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.bg-actions button{font-size:10px;padding:3px 6px;border-radius:5px}.bg-count{color:var(--muted);font-size:11px;margin:7px 0}
 </style>
 </head>
 <body>
@@ -25,7 +27,7 @@
 <label class="choice"><input id="mic" type="checkbox" checked><span class="source-icon" aria-hidden="true">♩</span><span><b>Microphone</b><small>Speak while recording</small></span></label>
 <label class="system"><input id="systemAudio" type="checkbox">Include shared screen/tab audio</label>
 <div class="field" id="cameraField" hidden><label for="cameraDevice">Camera device</label><select id="cameraDevice"><option value="">Default camera</option></select></div>
-<div class="field" id="backgroundField" hidden><label for="background">Camera background</label><select id="background"><option value="none">None (original room)</option><option value="blur">Blur background</option><option value="studio">Studio blue</option><option value="warm">Warm neutral</option><option value="green">Green screen</option><option value="image">Use my own image</option></select><div id="backgroundImageField" hidden><label for="backgroundImage" style="margin-top:10px">Choose background image</label><input id="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp"><img id="backgroundThumb" class="bg-swatch" alt="Selected background" hidden></div><p class="background-note" id="backgroundNote" hidden>Background effects use local AI processing. The model downloads on first use.</p></div>
+<div class="field" id="backgroundField" hidden><label for="background">Camera background</label><select id="background"><option value="none">None (original room)</option><option value="blur">Blur background</option><option value="studio">Portrait blue</option><option value="portrait-green">Portrait green</option><option value="warm">Portrait neutral</option><option value="green">Green screen (solid)</option><option value="image">My saved images</option></select><canvas id="portraitSwatch" class="bg-swatch" width="240" height="90" aria-label="Preview of portrait texture" hidden></canvas><div id="backgroundImageField" hidden><label for="backgroundImage" style="margin-top:10px">Upload background images</label><input id="backgroundImage" type="file" accept="image/png,image/jpeg,image/webp" multiple><div id="backgroundCount" class="bg-count" aria-live="polite">Loading saved images...</div><div id="backgroundGallery" class="bg-library" aria-label="Saved camera backgrounds"></div></div><p class="background-note" id="backgroundNote" hidden>Background effects use local AI processing. The model downloads on first use.</p></div>
 <div class="field" id="micField"><label for="micDevice">Microphone device</label><select id="micDevice"><option value="">Default microphone</option></select></div>
 <div class="field" id="cornerField" hidden><label for="corner">Camera position</label><select id="corner"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></div>
 <div class="audio-level" id="audioLevel" hidden><span>Mic input</span><span class="meter"><i id="meter"></i></span></div>
@@ -55,10 +57,11 @@
 <script>
 'use strict';
 const $ = id=>document.getElementById(id);
-const ui = Object.fromEntries(['screen','camera','mic','systemAudio','cameraField','cameraDevice','backgroundField','background','backgroundImageField','backgroundImage','backgroundThumb','backgroundNote','micField','micDevice','cornerField','corner','audioLevel','meter','status','placeholder','placeholderTitle','placeholderText','liveVideo','composite','playback','audioPlayback','timer','start','pause','mute','stop','new','review','recordingName','download','notice','recordings','refresh','libraryInfo'].map(id=>[id,$(id)]));
+const ui = Object.fromEntries(['screen','camera','mic','systemAudio','cameraField','cameraDevice','backgroundField','background','backgroundImageField','backgroundImage','portraitSwatch','backgroundCount','backgroundGallery','backgroundNote','micField','micDevice','cornerField','corner','audioLevel','meter','status','placeholder','placeholderTitle','placeholderText','liveVideo','composite','playback','audioPlayback','timer','start','pause','mute','stop','new','review','recordingName','download','notice','recordings','refresh','libraryInfo'].map(id=>[id,$(id)]));
 const choices=[ui.screen,ui.camera,ui.mic,ui.systemAudio,ui.cameraDevice,ui.micDevice,ui.corner,ui.background,ui.backgroundImage];
 let state='ready',active=null,current=null,reviewUrl=null,recordings=[],db=null,dbUnavailable=false,savingTitle=false;
 let customBackground=null,backgroundObjectUrl=null,backgroundLoadId=0;
+let backgroundLibrary=[],selectedBackgroundId=null,thumbnailUrls=[],backgroundsLoaded=false,backgroundBusy=false,backgroundStorageAvailable=false,lastSwatch=null;
 const media = navigator.mediaDevices;
 const supported = !!(window.MediaRecorder && media);
 const formatTime = s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};
@@ -71,7 +74,10 @@ function updateSourceUI(){
   ui.cameraField.hidden=!ui.camera.checked;ui.micField.hidden=!ui.mic.checked;ui.cornerField.hidden=!(ui.camera.checked&&ui.screen.checked);
   const effect=ui.camera.checked&&ui.background.value&&ui.background.value!=='none';
   ui.backgroundField.hidden=!ui.camera.checked;ui.backgroundNote.hidden=!effect;ui.backgroundImageField.hidden=!(effect&&ui.background.value==='image');
-  ui.start.disabled=locked||!supported||!(ui.screen.checked||ui.camera.checked||ui.mic.checked)||(ui.camera.checked&&ui.background.value==='image'&&!customBackground);
+  updatePortraitSwatch();
+  ui.backgroundImage.disabled=locked||backgroundBusy||!backgroundsLoaded||backgroundLibrary.length>=3;
+  ui.start.disabled=locked||!supported||!(ui.screen.checked||ui.camera.checked||ui.mic.checked)||(ui.camera.checked&&ui.background.value==='image'&&(!customBackground||backgroundBusy));
+  renderBackgroundGallery();
 }
 function setState(next){
   state=next;const running=['recording','paused'].includes(state),busy=['starting','stopping'].includes(state);
@@ -116,22 +122,108 @@ function drawCover(ctx,video,x,y,w,h){
  ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,x,y,w,h)
 }
 
-async function selectBackgroundImage(){
-  const id=++backgroundLoadId,file=ui.backgroundImage.files?.[0];
-  customBackground=null;ui.backgroundThumb.hidden=true;ui.backgroundThumb.removeAttribute('src');
+
+function updatePortraitSwatch(){
+  const kind=ui.background.value,show=ui.camera.checked&&['studio','portrait-green','warm','green'].includes(kind);
+  ui.portraitSwatch.hidden=!show;if(!show||lastSwatch===kind)return;
+  const ctx=ui.portraitSwatch.getContext('2d'),w=ui.portraitSwatch.width,h=ui.portraitSwatch.height;
+  if(kind==='green'){ctx.fillStyle='#00b140';ctx.fillRect(0,0,w,h)}else{ctx.drawImage(paintedBackdrop(w,h,kind),0,0,w,h)}
+  lastSwatch=kind
+}
+function backgroundLocked(){return ['starting','recording','paused','stopping'].includes(state)||backgroundBusy}
+function backgroundPreference(key,value){
+  try{if(value===undefined)return localStorage.getItem('clearcapture.'+key);if(value===null)localStorage.removeItem('clearcapture.'+key);else localStorage.setItem('clearcapture.'+key,value)}catch{}return null
+}
+function renderBackgroundGallery(){
+  if(!ui.backgroundGallery||!ui.backgroundCount)return;
+  const count=backgroundLibrary.length;ui.backgroundCount.textContent=!backgroundsLoaded?'Loading saved images...':count+' / 3 '+(backgroundStorageAvailable?'saved':'available this session')+(count===3?' · remove one to add another':'');
+  for(const url of thumbnailUrls)URL.revokeObjectURL(url);thumbnailUrls=[];
+  ui.backgroundGallery.replaceChildren();if(ui.backgroundImageField.hidden)return;
+  for(const item of backgroundLibrary){
+    const row=document.createElement('div');row.className='bg-item'+(item.id===selectedBackgroundId?' selected':'');
+    const pick=document.createElement('button');pick.type='button';pick.className='bg-pick';pick.setAttribute('aria-label','Use '+item.name);pick.setAttribute('aria-pressed',String(item.id===selectedBackgroundId));pick.disabled=backgroundLocked();
+    const img=document.createElement('img');img.alt='';const url=URL.createObjectURL(item.blob);thumbnailUrls.push(url);img.src=url;pick.append(img);pick.onclick=()=>chooseSavedBackground(item.id);
+    const info=document.createElement('div'),name=document.createElement('div'),actions=document.createElement('div');name.className='bg-name';name.textContent=(item.id===selectedBackgroundId?'✓ ':'')+item.name;name.title=item.name;actions.className='bg-actions';
+    const use=button(item.id===selectedBackgroundId?'Selected':'Use',()=>chooseSavedBackground(item.id),'small');use.disabled=backgroundLocked()||item.id===selectedBackgroundId;
+    const save=button('Save',()=>downloadBackground(item),'small');save.disabled=backgroundLocked();
+    const remove=button('Remove',()=>removeSavedBackground(item.id),'small danger');remove.disabled=backgroundLocked();actions.append(use,save,remove);info.append(name,actions);row.append(pick,info);ui.backgroundGallery.append(row)
+  }
+}
+function downloadBackground(item){
+  const url=URL.createObjectURL(item.blob),link=document.createElement('a');link.href=url;link.download=item.name||'Background';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+async function chooseSavedBackground(id){
+  const item=backgroundLibrary.find(v=>v.id===id),loadId=++backgroundLoadId;
+  selectedBackgroundId=item?.id||null;customBackground=null;
   if(backgroundObjectUrl){URL.revokeObjectURL(backgroundObjectUrl);backgroundObjectUrl=null;}
-  updateSourceUI();if(!file)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024){message('Choose a JPEG, PNG, or WebP background under 20 MB.','error');ui.backgroundImage.value='';return}
-  const url=URL.createObjectURL(file),image=new Image();
+  backgroundPreference('backgroundSelected',selectedBackgroundId);updateSourceUI();if(!item)return;
+  const url=URL.createObjectURL(item.blob),image=new Image();
+  try{image.src=url;await image.decode();if(loadId!==backgroundLoadId){URL.revokeObjectURL(url);return}
+    if(!image.naturalWidth||!image.naturalHeight)throw new Error('Invalid image');customBackground=image;backgroundObjectUrl=url;
+  }catch{URL.revokeObjectURL(url);if(loadId===backgroundLoadId){selectedBackgroundId=null;backgroundPreference('backgroundSelected',null);message('This background image could not be opened. Remove it and upload another.','error')}}
+  updateSourceUI()
+}
+async function uploadBackgrounds(){
+  if(backgroundLocked()||!backgroundsLoaded)return;
+  const files=Array.from(ui.backgroundImage.files||[]),remaining=3-backgroundLibrary.length;if(!files.length)return;
+  if(!remaining){message('Remove one of your three saved backgrounds before adding another.','error');ui.backgroundImage.value='';return}
+  backgroundBusy=true;updateSourceUI();let added=0,failed=0,lastId=null,sessionOnly=false;
   try{
-    image.src=url;await image.decode();if(id!==backgroundLoadId){URL.revokeObjectURL(url);return}
-    if(!image.naturalWidth||!image.naturalHeight)throw new Error('Invalid image');
-    customBackground=image;backgroundObjectUrl=url;ui.backgroundThumb.src=url;ui.backgroundThumb.hidden=false;
-    message('Custom background ready. It will be applied to your camera in the recording.','success');
-  }catch{URL.revokeObjectURL(url);if(id===backgroundLoadId)message('Could not read that image. Try another JPEG, PNG, or WebP.','error')}
-  updateSourceUI();
+    for(const file of files.slice(0,remaining)){
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024){failed++;continue}
+      const url=URL.createObjectURL(file),image=new Image();let valid=false;
+      try{image.src=url;await image.decode();valid=Boolean(image.naturalWidth&&image.naturalHeight)}catch{}finally{URL.revokeObjectURL(url)}
+      if(!valid){failed++;continue}
+      const item={id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),name:file.name||'Custom background',blob:file,createdAt:Date.now()};
+      try{await tx('readwrite',store=>store.put(item),'backgrounds')}catch{sessionOnly=true;backgroundStorageAvailable=false}
+      backgroundLibrary.push(item);added++;lastId=item.id
+    }
+    if(lastId)await chooseSavedBackground(lastId);
+    const rejected=Math.max(0,files.length-remaining);
+    if(added){message(added+' background'+(added===1?'':'s')+' '+(sessionOnly?'added for this session only. Browser storage is unavailable.':'saved locally.')+(rejected?' Your library is full; '+rejected+' additional image(s) were not added.':'')+(failed?' '+failed+' invalid or oversized image(s) skipped.':''),sessionOnly?'error':'success')}
+    else if(failed)message('No images could be added. Choose JPEG, PNG, or WebP images under 20 MB.','error');
+  }finally{backgroundBusy=false;ui.backgroundImage.value='';updateSourceUI()}
+}
+async function removeSavedBackground(id){
+  if(backgroundLocked())return;
+  const item=backgroundLibrary.find(v=>v.id===id);if(!item||!confirm('Remove "'+item.name+'" from your saved backgrounds?'))return;
+  backgroundBusy=true;updateSourceUI();
+  try{
+    if(db)await tx('readwrite',store=>store.delete(id),'backgrounds');
+    backgroundLibrary=backgroundLibrary.filter(v=>v.id!==id);
+    if(selectedBackgroundId===id)await chooseSavedBackground(backgroundLibrary[0]?.id||null);
+    message('Background removed. You can upload a replacement.','success')
+  }catch{message('Could not remove the saved background. Try refreshing the page.','error')}
+  finally{backgroundBusy=false;updateSourceUI()}
+}
+async function loadSavedBackgrounds(){
+  if(backgroundsLoaded)return;
+  try{const items=await tx('readonly',store=>store.getAll(),'backgrounds');backgroundLibrary=items.sort((a,b)=>a.createdAt-b.createdAt).slice(0,3);backgroundStorageAvailable=true}
+  catch{backgroundStorageAvailable=false}
+  backgroundsLoaded=true;
+  const preferred=backgroundPreference('backgroundSelected');await chooseSavedBackground(backgroundLibrary.find(b=>b.id===preferred)?.id||backgroundLibrary[0]?.id||null);updateSourceUI()
 }
 function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function paintedBackdrop(w,h,kind){
+  // Soft layered, deterministic clouds with fine painted-wall grain, made once per recording.
+  const palettes={studio:[[42,65,89],[94,126,147],[152,174,184]],'portrait-green':[[39,63,49],[84,111,85],[137,157,125]],warm:[[95,82,69],[153,139,122],[205,193,174]]};
+  const tones=palettes[kind]||palettes.studio;
+  const cw=Math.min(480,w),ch=Math.max(2,Math.round(cw*h/w)),canvas=makeCanvas(cw,ch),ctx=canvas.getContext('2d'),image=ctx.createImageData(cw,ch);
+  let seed=932045;const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+  const grid=(nx,ny)=>({nx,ny,v:Float32Array.from({length:(nx+1)*(ny+1)},random)});
+  const layers=[grid(4,3),grid(8,5),grid(17,11),grid(35,23)];const weights=[.49,.29,.15,.07];
+  const field=(g,x,y)=>{const gx=x*g.nx,gy=y*g.ny,ix=Math.min(g.nx-1,Math.floor(gx)),iy=Math.min(g.ny-1,Math.floor(gy)),fx=gx-ix,fy=gy-iy,s=fx*fx*(3-2*fx),t=fy*fy*(3-2*fy),a=g.v[iy*(g.nx+1)+ix],b=g.v[iy*(g.nx+1)+ix+1],c=g.v[(iy+1)*(g.nx+1)+ix],d=g.v[(iy+1)*(g.nx+1)+ix+1];return (a+(b-a)*s)*(1-t)+(c+(d-c)*s)*t};
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+    const u=x/(cw-1),v=y/(ch-1),cloud=layers.reduce((sum,g,i)=>sum+weights[i]*field(g,u,v),0);
+    const vignette=Math.min(1,((u-.5)/.66)**2+((v-.45)/.74)**2);
+    const level=Math.max(0,Math.min(1,.52+(cloud-.5)*1.28-.16*vignette+.08*(1-v)));
+    const a=level<.5?tones[0]:tones[1],b=level<.5?tones[1]:tones[2],mix=level<.5?level*2:(level-.5)*2;
+    const grain=(random()-.5)*4,idx=(y*cw+x)*4;
+    for(let k=0;k<3;k++)image.data[idx+k]=Math.max(0,Math.min(255,Math.round(a[k]+(b[k]-a[k])*mix+grain)));
+    image.data[idx+3]=255
+  }
+  ctx.putImageData(image,0,0);return canvas
+}
 async function loadSegmentationModel(){
   // Download the pinned engine only when a virtual background is selected.
   const cdn='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
@@ -154,7 +246,7 @@ async function createBackgroundRenderer(a,video){
   const output=makeCanvas(w,h),foreground=makeCanvas(w,h),mask=makeCanvas(1,1);
   const out=output.getContext('2d',{alpha:false}),fg=foreground.getContext('2d'),mc=mask.getContext('2d');
   let last=-Infinity,maskPixels=null,ready=false;
-  const photo=customBackground;
+  const photo=customBackground,studioBackdrop=['studio','portrait-green','warm'].includes(effect)?paintedBackdrop(w,h,effect):null;
   function render(force=false){
     const now=performance.now();if(!force&&now-last<70)return output;
     if(video.readyState!==undefined&&video.readyState<2){if(!ready)throw new Error('The camera is not ready yet. Try recording again.');return output}
@@ -176,10 +268,7 @@ async function createBackgroundRenderer(a,video){
       }else if(effect==='green'){
         out.fillStyle='#00b140';out.fillRect(0,0,w,h);
       }else{
-        const gradient=out.createLinearGradient(0,0,w,h);
-        if(effect==='warm'){gradient.addColorStop(0,'#e9e0d3');gradient.addColorStop(1,'#b6a38d')}
-        else{gradient.addColorStop(0,'#2c526d');gradient.addColorStop(1,'#10283e')}
-        out.fillStyle=gradient;out.fillRect(0,0,w,h);
+        if(studioBackdrop)out.drawImage(studioBackdrop,0,0,w,h);
       }
       fg.globalCompositeOperation='source-over';fg.clearRect(0,0,w,h);drawCover(fg,video,0,0,w,h);
       fg.globalCompositeOperation='destination-in';fg.drawImage(mask,0,0,w,h);fg.globalCompositeOperation='source-over';out.drawImage(foreground,0,0);
@@ -330,15 +419,17 @@ function download(record){
 }
 function openDB(){
   return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('No browser storage'));return}
-    const req=indexedDB.open('clearcapture-local',1);req.onupgradeneeded=()=>req.result.createObjectStore('recordings',{keyPath:'id'});req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);
+    const req=indexedDB.open('clearcapture-local',2);let blocked=false;
+    req.onupgradeneeded=()=>{const database=req.result;if(!database.objectStoreNames.contains('recordings'))database.createObjectStore('recordings',{keyPath:'id'});if(!database.objectStoreNames.contains('backgrounds'))database.createObjectStore('backgrounds',{keyPath:'id'})};
+    req.onerror=()=>reject(req.error);req.onblocked=()=>{blocked=true;reject(new Error('Close other ClearCapture tabs and refresh to enable saved backgrounds.'))};req.onsuccess=()=>{if(blocked){req.result.close();return}const database=req.result;database.onversionchange=()=>{database.close();if(db===database)db=null};resolve(database)};
   });
 }
-function tx(mode,action){
+function tx(mode,action,storeName='recordings'){
   if(!db)return Promise.reject(new Error('Browser storage unavailable'));
-  return new Promise((resolve,reject)=>{const transaction=db.transaction('recordings',mode),store=transaction.objectStore('recordings');let result;const request=action(store);request.onsuccess=()=>{result=request.result};transaction.oncomplete=()=>resolve(result);transaction.onerror=()=>reject(transaction.error||request.error);transaction.onabort=()=>reject(transaction.error||new Error('Storage operation aborted'))});
+  return new Promise((resolve,reject)=>{const transaction=db.transaction(storeName,mode),store=transaction.objectStore(storeName);let result;const request=action(store);request.onsuccess=()=>{result=request.result};transaction.oncomplete=()=>resolve(result);transaction.onerror=()=>reject(transaction.error||request.error);transaction.onabort=()=>reject(transaction.error||new Error('Storage operation aborted'))});
 }
 function saveRecord(r){return tx('readwrite',s=>s.put(r))}
-async function loadRecords(){try{if(!db)db=await openDB();const list=await tx('readonly',s=>s.getAll());const merged=new Map(list.map(r=>[r.id,r]));for(const r of recordings)if(!merged.has(r.id))merged.set(r.id,r);recordings=[...merged.values()].sort((a,b)=>b.createdAt-a.createdAt);dbUnavailable=false}catch{dbUnavailable=true;ui.libraryInfo.textContent='Browser storage unavailable. Recordings last only until this page closes.'}renderLibrary()}
+async function loadRecords(){try{if(!db)db=await openDB();const list=await tx('readonly',s=>s.getAll());const merged=new Map(list.map(r=>[r.id,r]));for(const r of recordings)if(!merged.has(r.id))merged.set(r.id,r);recordings=[...merged.values()].sort((a,b)=>b.createdAt-a.createdAt);dbUnavailable=false}catch{dbUnavailable=true;ui.libraryInfo.textContent='Browser storage unavailable. Recordings last only until this page closes.'}renderLibrary();if(!backgroundsLoaded)await loadSavedBackgrounds()}
 function sourceLabel(r){return [r.sources.screen?'Screen':'',r.sources.camera?'Camera':'',r.sources.background&&r.sources.background!=='none'?'Background':'',r.sources.mic?'Mic':'',r.sources.systemAudio?'Shared audio requested':''].filter(Boolean).join(' + ')}
 function button(label,fn,cls='small'){const el=document.createElement('button');el.textContent=label;el.className=cls;el.onclick=fn;return el}
 function renderLibrary(){
@@ -359,7 +450,9 @@ async function rename(){
   const renamed={...current,title};current=renamed;recordings=recordings.map(r=>r.id===renamed.id?renamed:r);savingTitle=true;try{await saveRecord(renamed)}catch{message('Name updated for this session only; browser storage is unavailable.','error')}finally{savingTitle=false;renderLibrary()}
 }
 for(const el of choices)el.addEventListener('change',updateSourceUI);
-ui.backgroundImage.addEventListener('change',selectBackgroundImage);
+ui.backgroundImage.addEventListener('change',uploadBackgrounds);
+ui.background.addEventListener('change',()=>backgroundPreference('backgroundMode',ui.background.value));
+const preferredBackgroundMode=backgroundPreference('backgroundMode');if(['none','blur','studio','portrait-green','warm','green','image'].includes(preferredBackgroundMode))ui.background.value=preferredBackgroundMode;
 ui.start.onclick=()=>{begin();renderLibrary()};ui.pause.onclick=pauseResume;ui.stop.onclick=stop;ui.mute.onclick=toggleMic;
 ui.new.onclick=()=>{current=null;resetPreview();ui.timer.textContent='00:00';setState('ready');message('Choose your sources to begin.');renderLibrary()};
 ui.recordingName.onchange=rename;ui.download.onclick=async()=>{if(!current)return;await rename();if(current)download(current)};

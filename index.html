@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ClearCapture</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#1d283a;--muted:#68758a;--line:#dce2ec;--brand:#254a65;--hot:#e45d38;--dark:#192d40;--success:#347d5d;--focus:#4676a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled,select:disabled,input:disabled{cursor:not-allowed;opacity:.55}button{border:1px solid var(--line);color:var(--ink);background:white;border-radius:11px;padding:10px 14px;font-weight:650}button:hover:not(:disabled){background:#f0f4f8}button.primary{background:var(--hot);border-color:var(--hot);color:#fff;box-shadow:0 5px 14px #e45d3830}button.primary:hover:not(:disabled){background:#c94d2b}button.danger{color:#a63d30}button.small{font-size:13px;padding:7px 11px}header{background:white;border-bottom:1px solid var(--line)}.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:19px 28px;gap:14px}.brand{display:flex;align-items:center;gap:10px}.mark{background:var(--brand);border-radius:13px;width:38px;height:38px;display:grid;place-items:center;position:relative}.mark::after{content:"";height:11px;width:11px;border-radius:50%;background:#ff805c;box-shadow:0 0 0 5px #ffffff22}.brand b{font-size:20px;letter-spacing:-.7px}.local{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:7px}.local::before{content:"";height:8px;width:8px;background:var(--success);border-radius:50%}main{max-width:1180px;margin:auto;padding:30px 28px 56px}.intro{margin:0 0 22px}.intro h1{font-size:31px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.workspace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:0 7px 24px #20334908}.config{padding:22px}.config h2,.library h2{margin:0;font-size:18px;letter-spacing:-.35px}.config h2{margin-bottom:15px}.choice{display:flex;align-items:center;gap:12px;padding:13px 10px;border-top:1px solid #e8edf3;cursor:pointer;user-select:none}.choice:first-of-type{border-top:0}.choice input{accent-color:var(--brand);height:20px;width:20px;flex:none;margin:0}.choice .source-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#ecf2f7;color:var(--brand);font-size:17px}.choice span:last-child{flex:1}.choice b{display:block;font-weight:650}.choice small{display:block;font-size:12px;color:var(--muted);margin-top:1px}.field{margin-top:16px}.field label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin-bottom:5px}.field select{width:100%;background:white;border:1px solid var(--line);border-radius:9px;padding:10px}.system{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;color:var(--muted)}.system input{accent-color:var(--brand)}.tip{font-size:12px;color:var(--muted);margin:12px 0 0}.recorder{padding:20px;min-width:0;display:flex;flex-direction:column}.recorder-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}.recorder-header h2{margin:0;font-size:16px}.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tag::before{content:"";height:9px;width:9px;background:#a6b4c4;border-radius:50%}.tag.recording{color:#b63835}.tag.recording::before{background:#e54f47;box-shadow:0 0 0 4px #e54f4720}.tag.paused::before{background:#d59a27}.preview{border-radius:13px;background:linear-gradient(145deg,#233b52,#152737);display:grid;place-items:center;position:relative;overflow:hidden;min-height:260px;aspect-ratio:16/9}.preview video,.preview canvas{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;background:#111}.preview audio{width:min(90%,430px);position:relative}.preview [hidden], [hidden]{display:none!important}.placeholder{text-align:center;padding:24px 14px;color:#dfe9f3}.monitor{width:90px;height:62px;border:2px solid #b9cfe6;border-radius:8px;margin:0 auto 22px;position:relative;display:grid;place-items:center}.monitor:after{content:"";position:absolute;bottom:-10px;height:2px;width:38px;background:#b9cfe6;left:24px}.monitor span{height:20px;width:20px;border:2px solid #f6a18b;border-radius:50%}.placeholder strong{font-size:19px;display:block;color:white}.placeholder p{font-size:13px;color:#b8cadb;margin:5px auto 0;max-width:310px}.recording-controls{margin-top:17px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:26px;letter-spacing:-.8px;margin-right:auto}.record-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-right:7px}.notice{padding:11px 13px;border-radius:10px;background:#eff5fa;color:#41566c;font-size:13px;margin-top:14px;overflow-wrap:anywhere}.notice.error{background:#fff1ec;color:#a03b2a}.notice.success{background:#e9f6ee;color:#236946}.library{margin-top:22px;padding:22px}.library-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.library-header p{margin:4px 0 0;color:var(--muted);font-size:13px}.empty{padding:26px 10px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:11px}.record{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0;gap:10px;border-top:1px solid var(--line)}.record:first-child{border-top:none}.record-title{font-weight:650;overflow-wrap:anywhere}.record-meta{color:var(--muted);font-size:12px;margin-top:3px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.review{display:flex;align-items:center;gap:8px;padding:12px 0 0}.review input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:9px}.audio-level{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font-size:12px}.meter{height:7px;background:#e4ebf1;border-radius:5px;flex:1;overflow:hidden}.meter>i{height:100%;width:0;background:#4eac86;display:block}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.top{padding:14px 18px}main{padding:22px 15px}.recorder{padding:14px}.preview{min-height:190px}.config{padding:17px}.library{padding:15px}.record{grid-template-columns:1fr}.actions{justify-content:flex-start}.local{font-size:11px}.intro h1{font-size:26px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark" aria-hidden="true"></div><b>ClearCapture</b></div><div class="local">Private recording · stays on your device</div></div></header>
+<main>
+<section class="intro"><h1>Record what matters.</h1><p>Choose your sources, hit record, and save the result.</p></section>
+<div class="workspace">
+<section class="panel config" aria-labelledby="sourceHeading">
+<h2 id="sourceHeading">Capture sources</h2>
+<label class="choice"><input id="screen" type="checkbox" checked><span class="source-icon" aria-hidden="true">▣</span><span><b>Screen</b><small>Entire display, window, or tab</small></span></label>
+<label class="choice"><input id="camera" type="checkbox"><span class="source-icon" aria-hidden="true">◉</span><span><b>Camera</b><small>Webcam or picture-in-picture</small></span></label>
+<label class="choice"><input id="mic" type="checkbox" checked><span class="source-icon" aria-hidden="true">♩</span><span><b>Microphone</b><small>Speak while recording</small></span></label>
+<label class="system"><input id="systemAudio" type="checkbox">Include shared screen/tab audio</label>
+<div class="field" id="cameraField" hidden><label for="cameraDevice">Camera device</label><select id="cameraDevice"><option value="">Default camera</option></select></div>
+<div class="field" id="micField"><label for="micDevice">Microphone device</label><select id="micDevice"><option value="">Default microphone</option></select></div>
+<div class="field" id="cornerField" hidden><label for="corner">Camera position</label><select id="corner"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></div>
+<div class="audio-level" id="audioLevel" hidden><span>Mic input</span><span class="meter"><i id="meter"></i></span></div>
+<p class="tip">Uncheck Microphone for a silent recording. Select only Microphone for audio-only capture.</p>
+</section>
+<section class="panel recorder" aria-labelledby="previewHeading">
+<div class="recorder-header"><h2 id="previewHeading">Preview</h2><span class="tag" id="status">Ready</span></div>
+<div class="preview" id="preview">
+<div id="placeholder" class="placeholder"><div class="monitor"><span></span></div><strong id="placeholderTitle">Ready when you are</strong><p id="placeholderText">Your selected sources appear here once recording starts.</p></div>
+<video id="liveVideo" autoplay playsinline muted hidden></video><canvas id="composite" hidden></canvas>
+<video id="playback" controls playsinline hidden></video><audio id="audioPlayback" controls hidden></audio>
+</div>
+<div class="recording-controls">
+<div class="timer" id="timer" aria-label="Recording duration">00:00</div>
+<button class="primary" id="start"><span class="record-dot"></span>Start recording</button>
+<button id="pause" hidden>Pause</button><button id="mute" hidden>Mute mic</button>
+<button class="primary" id="stop" hidden>■ Stop</button>
+<button id="new" hidden>New recording</button>
+</div>
+<div id="review" class="review" hidden><input id="recordingName" aria-label="Recording name" placeholder="Name your recording"><button id="download" class="primary">Save file</button></div>
+<div class="notice" id="notice" role="status" aria-live="polite">Choose your sources to begin. Chrome or Edge is recommended.</div>
+</section>
+</div>
+<section class="panel library"><div class="library-header"><div><h2>Recent recordings</h2><p id="libraryInfo">Stored locally in this browser. Download anything you want to keep.</p></div><button class="small" id="refresh">Refresh</button></div><div id="recordings"><div class="empty">No recordings yet.</div></div></section>
+<p class="footer">No account. No uploads. No recording service required.</p>
+</main>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const ui = Object.fromEntries(['screen','camera','mic','systemAudio','cameraField','cameraDevice','micField','micDevice','cornerField','corner','audioLevel','meter','status','placeholder','placeholderTitle','placeholderText','liveVideo','composite','playback','audioPlayback','timer','start','pause','mute','stop','new','review','recordingName','download','notice','recordings','refresh','libraryInfo'].map(id=>[id,$(id)]));
+const choices=[ui.screen,ui.camera,ui.mic,ui.systemAudio,ui.cameraDevice,ui.micDevice,ui.corner];
+let state='ready',active=null,current=null,reviewUrl=null,recordings=[],db=null,dbUnavailable=false,savingTitle=false;
+const media = navigator.mediaDevices;
+const supported = !!(window.MediaRecorder && media);
+const formatTime = s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};
+const sizeText = n=>n<1048576 ? (n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+function message(text,type=''){ui.notice.textContent=text;ui.notice.className='notice'+(type?' '+type:'')}
+function updateSourceUI(){
+  const locked=['starting','recording','paused','stopping'].includes(state);
+  choices.forEach(el=>el.disabled=locked);
+  ui.systemAudio.disabled=locked||!ui.screen.checked;
+  ui.cameraField.hidden=!ui.camera.checked;ui.micField.hidden=!ui.mic.checked;ui.cornerField.hidden=!(ui.camera.checked&&ui.screen.checked);
+  ui.start.disabled=locked||!supported||!(ui.screen.checked||ui.camera.checked||ui.mic.checked);
+}
+function setState(next){
+  state=next;const running=['recording','paused'].includes(state),busy=['starting','stopping'].includes(state);
+  ui.status.textContent=({ready:'Ready',starting:'Connecting sources…',recording:'Recording',paused:'Paused',stopping:'Finishing…',review:'Review'})[state];
+  ui.status.className='tag '+(running?state:'');
+  ui.start.hidden=running||state==='review';ui.stop.hidden=!running;ui.pause.hidden=!running;ui.pause.textContent=state==='paused'?'Resume':'Pause';
+  ui.mute.hidden=!running||!active?.mic?.getAudioTracks().length;
+  ui.mute.textContent=active?.mic?.getAudioTracks()[0]?.enabled===false?'Unmute mic':'Mute mic';
+  ui.new.hidden=state!=='review';ui.review.hidden=state!=='review';
+  ui.start.textContent=busy?'Please wait…':'● Start recording';
+  updateSourceUI();renderLibrary();
+}
+function resetPreview(){
+  ui.liveVideo.pause();ui.liveVideo.srcObject=null;ui.liveVideo.hidden=true;ui.composite.hidden=true;
+  ui.playback.pause();ui.playback.removeAttribute('src');ui.playback.hidden=true;ui.audioPlayback.pause();ui.audioPlayback.removeAttribute('src');ui.audioPlayback.hidden=true;
+  if(reviewUrl){URL.revokeObjectURL(reviewUrl);reviewUrl=null;}
+  ui.placeholder.hidden=false;ui.placeholderTitle.textContent='Ready when you are';ui.placeholderText.textContent='Your selected sources appear here once recording starts.';
+}
+function makeVideo(stream){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;return v}
+async function devices(){
+  if(!media?.enumerateDevices)return;
+  try{
+    const list=await media.enumerateDevices();
+    for(const [el,kind,fallback] of [[ui.cameraDevice,'videoinput','Camera'],[ui.micDevice,'audioinput','Microphone']]){
+      const selected=el.value;el.replaceChildren(new Option('Default '+fallback.toLowerCase(),''));
+      list.filter(d=>d.kind===kind&&d.deviceId).forEach((d,i)=>el.add(new Option(d.label||fallback+' '+(i+1),d.deviceId)));
+      if([...el.options].some(o=>o.value===selected))el.value=selected;
+    }
+  }catch{}
+}
+function options(){
+  return {screen:ui.screen.checked,camera:ui.camera.checked,mic:ui.mic.checked,systemAudio:ui.screen.checked&&ui.systemAudio.checked,corner:ui.corner.value,cameraId:ui.cameraDevice.value,micId:ui.micDevice.value}
+}
+function audioConstraint(id){return {echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(id?{deviceId:{exact:id}}:{})}}
+function videoConstraint(id){return {width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30},...(id?{deviceId:{exact:id}}:{})}}
+function elapsed(a){return a.accumulated+(state==='recording'?performance.now()-a.startedAt:0)}
+function updateTimer(){if(active)ui.timer.textContent=formatTime(elapsed(active)/1000)}
+function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else{ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}}
+function drawCover(ctx,video,x,y,w,h){
+ const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+ const s=Math.max(w/vw,h/vh),sw=w/s,sh=h/s;
+ ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,x,y,w,h)
+}
+async function buildComposite(a,screen,cam,corner){
+  a.screenVideo=makeVideo(screen);a.camVideo=makeVideo(cam);
+  await Promise.all([a.screenVideo.play(),a.camVideo.play()]);
+  const canvas=ui.composite;let w=a.screenVideo.videoWidth||1280,h=a.screenVideo.videoHeight||720;
+  const scale=Math.min(1,1920/w,1080/h);w=Math.max(2,Math.floor(w*scale/2)*2);h=Math.max(2,Math.floor(h*scale/2)*2);canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const draw=()=>{
+    ctx.fillStyle='#101820';ctx.fillRect(0,0,w,h);const sw=a.screenVideo.videoWidth,sh=a.screenVideo.videoHeight;
+    if(sw&&sh){const fit=Math.min(w/sw,h/sh),dw=sw*fit,dh=sh*fit;ctx.drawImage(a.screenVideo,(w-dw)/2,(h-dh)/2,dw,dh)}
+    const size=Math.min(w*.20,h*.27),margin=Math.max(12,Math.round(w*.018)),x=corner.endsWith('left')?margin:w-size-margin,y=corner.startsWith('top')?margin:h-size-margin;
+    ctx.save();roundedRect(ctx,x,y,size,size,Math.min(size*.2,24));ctx.clip();drawCover(ctx,a.camVideo,x,y,size,size);ctx.restore();
+    ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(2,w*.002);roundedRect(ctx,x,y,size,size,Math.min(size*.2,24));ctx.stroke();ctx.restore();
+  };
+  draw();a.drawInterval=setInterval(draw,1000/30);a.composited=canvas.captureStream(30);ui.composite.hidden=false;
+  return a.composited.getVideoTracks()[0];
+}
+function chooseMime(hasVideo){
+  const candidates=hasVideo?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4','video/webm']:['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];
+  return candidates.find(m=>MediaRecorder.isTypeSupported(m))||'';
+}
+async function createAudio(a){
+  const audioTracks=[...(a.screen?.getAudioTracks()||[]),...(a.mic?.getAudioTracks()||[])];
+  if(!audioTracks.length)return [];
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context){if(audioTracks.length>1)throw new Error('This browser cannot combine microphone and shared audio. Disable one audio source.');return audioTracks;}
+  try{
+    a.audioContext=new Context();await a.audioContext.resume();
+    if(a.mic?.getAudioTracks().length){
+      const micStream=new MediaStream(a.mic.getAudioTracks());a.analyser=a.audioContext.createAnalyser();a.analyser.fftSize=256;
+      const source=a.audioContext.createMediaStreamSource(micStream);source.connect(a.analyser);
+      ui.audioLevel.hidden=false;const buffer=new Uint8Array(a.analyser.fftSize);
+      a.meterInterval=setInterval(()=>{a.analyser.getByteTimeDomainData(buffer);let sum=0;for(const value of buffer)sum+=((value-128)/128)**2;ui.meter.style.width=Math.min(100,Math.sqrt(sum/buffer.length)*350)+'%'},80);
+    }
+    if(audioTracks.length===1)return audioTracks;
+    const dest=a.audioContext.createMediaStreamDestination();
+    for(const t of audioTracks)a.audioContext.createMediaStreamSource(new MediaStream([t])).connect(dest);
+    a.mixedAudio=dest.stream;return dest.stream.getAudioTracks();
+  }catch(e){
+    if(audioTracks.length>1)throw new Error('Could not mix shared audio and microphone: '+e.message);
+    return audioTracks;
+  }
+}
+function cleanup(a){
+  if(!a||a.cleaned)return;a.cleaned=true;
+  clearInterval(a.timer);clearInterval(a.drawInterval);clearInterval(a.meterInterval);
+  [a.screen,a.camera,a.mic,a.composited,a.mixedAudio,a.output].filter(Boolean).forEach(s=>s.getTracks().forEach(t=>t.stop()));
+  for(const v of [a.screenVideo,a.camVideo])if(v){v.pause();v.srcObject=null}
+  if(a.audioContext&&a.audioContext.state!=='closed')a.audioContext.close().catch(()=>{});
+  ui.audioLevel.hidden=true;ui.meter.style.width='0';
+}
+function friendlyError(e){
+  if(e?.name==='NotAllowedError')return 'Recording permission was declined or cancelled. Select Start recording when you are ready.';
+  if(e?.name==='NotFoundError')return 'No selected camera or microphone was found. Check your device or uncheck that source.';
+  if(e?.name==='NotReadableError')return 'A capture device is unavailable or being used by another application.';
+  if(e?.name==='OverconstrainedError')return 'The selected device cannot provide the requested stream. Try the default device.';
+  return e?.message||'Could not start recording.';
+}
+async function begin(){
+  if(state!=='ready'||!supported)return;
+  const opts=options();if(!(opts.screen||opts.camera||opts.mic))return;
+  if(opts.screen&&!media.getDisplayMedia){message('Screen capture is unavailable in this browser. Open ClearCapture in Chrome or Edge.','error');return}
+  resetPreview();ui.timer.textContent='00:00';setState('starting');message('Approve the requested screen, camera, and microphone permissions to begin.');
+  const a={opts,chunks:[],accumulated:0,startedAt:0,cleaned:false};active=a;
+  try{
+    // Request screen capture directly from the click, before any other awaited request.
+    if(opts.screen)a.screen=await media.getDisplayMedia({video:{frameRate:{ideal:30,max:30}},audio:opts.systemAudio});
+    if(opts.camera)a.camera=await media.getUserMedia({video:videoConstraint(opts.cameraId),audio:false});
+    if(opts.mic)a.mic=await media.getUserMedia({audio:audioConstraint(opts.micId),video:false});
+    const video=[];
+    if(a.screen&&a.camera){if(!ui.composite.captureStream)throw new Error('Video compositing is unavailable in this browser. Try screen-only or camera-only.');video.push(await buildComposite(a,a.screen,a.camera,opts.corner));}
+    else if(a.screen||a.camera){const stream=a.screen||a.camera;video.push(...stream.getVideoTracks());ui.liveVideo.srcObject=stream;ui.liveVideo.hidden=false;await ui.liveVideo.play()}
+    const audio=await createAudio(a);
+    if(!video.length&&!audio.length)throw new Error('No active recording tracks were available.');
+    ui.placeholder.hidden=!!video.length;
+    if(!video.length){ui.placeholderTitle.textContent='Audio recording';ui.placeholderText.textContent='Your microphone is being captured.'}
+    a.output=new MediaStream([...video,...audio]);const mime=chooseMime(video.length>0);
+    a.recorder=new MediaRecorder(a.output,mime?{mimeType:mime,...(video.length?{videoBitsPerSecond:5500000}:{})}:{});
+    a.recorder.ondataavailable=e=>{if(e.data?.size)a.chunks.push(e.data)};
+    a.recorder.onstop=()=>finish(a);
+    a.recorder.onerror=e=>{a.error=e.error?.message||'Recording error';if(a.recorder.state!=='inactive')stop();else finish(a)};
+    const screenTrack=a.screen?.getVideoTracks()[0];
+    if(screenTrack)screenTrack.addEventListener('ended',()=>{if(active===a&&['recording','paused'].includes(state))stop()});
+    for(const track of [a.camera?.getVideoTracks()[0],a.mic?.getAudioTracks()[0]].filter(Boolean)) track.addEventListener('ended',()=>{if(active===a&&['recording','paused'].includes(state)){a.error='A selected recording device disconnected.';stop()}});
+    if([a.screen,a.camera,a.mic].filter(Boolean).some(s=>s.getTracks().some(t=>t.readyState==='ended')))throw new Error('A selected source disconnected before recording began.');
+    a.recorder.start(1000);a.startedAt=performance.now();setState('recording');a.timer=setInterval(updateTimer,250);
+    const caveat=opts.systemAudio&&!a.screen?.getAudioTracks().length?' Shared audio was unavailable for the selected screen/tab.':'';
+    message('Recording. Pause or stop whenever you are ready.'+caveat);devices();
+  }catch(e){cleanup(a);active=null;resetPreview();setState('ready');message(friendlyError(e),'error')}
+}
+function pauseResume(){
+  const a=active;if(!a?.recorder)return;
+  if(state==='recording'){a.accumulated+=performance.now()-a.startedAt;a.recorder.pause();setState('paused');updateTimer();message('Paused. Resume to continue the same recording.')}
+  else if(state==='paused'){a.recorder.resume();a.startedAt=performance.now();setState('recording');message('Recording resumed.')}
+}
+function toggleMic(){
+  const t=active?.mic?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;ui.mute.textContent=t.enabled?'Mute mic':'Unmute mic';message(t.enabled?'Microphone unmuted.':'Microphone muted. Screen/tab audio, if selected, continues.')
+}
+function stop(){
+  const a=active;if(!a||!['recording','paused'].includes(state))return;
+  if(state==='recording')a.accumulated+=performance.now()-a.startedAt;
+  ui.timer.textContent=formatTime(a.accumulated/1000);setState('stopping');message('Finishing recording…');
+  if(a.recorder.state!=='inactive')a.recorder.stop();else finish(a);
+}
+async function finish(a){
+  if(a.finished)return;a.finished=true;const mime=a.recorder?.mimeType||a.chunks[0]?.type||'video/webm',blob=new Blob(a.chunks,{type:mime});
+  cleanup(a);if(active!==a)return;active=null;resetPreview();
+  if(!blob.size){setState('ready');message(a.error||'No recording data was captured. Please try again.','error');return}
+  const date=Date.now();const record={id:globalThis.crypto?.randomUUID?.()||String(date)+'-'+Math.random().toString(36).slice(2),title:'Recording '+new Date(date).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}),createdAt:date,duration:a.accumulated/1000,blob,mime,hasVideo:a.output.getVideoTracks().length>0,sources:a.opts};
+  recordings.unshift(record);showReview(record);
+  try{await saveRecord(record);if(current?.id===record.id)message(a.error?'Recording stopped early; available data was saved. '+a.error:'Recording complete. Review it, name it, or save the file.',a.error?'error':'success')}
+  catch{if(current?.id===record.id)message('Recording is ready, but browser storage is unavailable or full. Save the file before closing.','error')}
+  renderLibrary();
+}
+function showReview(record){
+  current=record;resetPreview();ui.placeholder.hidden=true;reviewUrl=URL.createObjectURL(record.blob);
+  const player=record.hasVideo?ui.playback:ui.audioPlayback;player.src=reviewUrl;player.hidden=false;
+  ui.recordingName.value=record.title;ui.timer.textContent=formatTime(record.duration);setState('review');
+}
+function extension(record){
+  if(record.mime.includes('mp4'))return record.hasVideo?'mp4':'m4a';
+  if(record.mime.includes('ogg'))return 'ogg';
+  return 'webm';
+}
+function download(record){
+  const name=(record.title||'Recording').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'').trim()||'Recording';
+  const url=URL.createObjectURL(record.blob),a=document.createElement('a');a.href=url;a.download=name+'.'+extension(record);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function openDB(){
+  return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('No browser storage'));return}
+    const req=indexedDB.open('clearcapture-local',1);req.onupgradeneeded=()=>req.result.createObjectStore('recordings',{keyPath:'id'});req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);
+  });
+}
+function tx(mode,action){
+  if(!db)return Promise.reject(new Error('Browser storage unavailable'));
+  return new Promise((resolve,reject)=>{const transaction=db.transaction('recordings',mode),store=transaction.objectStore('recordings');let result;const request=action(store);request.onsuccess=()=>{result=request.result};transaction.oncomplete=()=>resolve(result);transaction.onerror=()=>reject(transaction.error||request.error);transaction.onabort=()=>reject(transaction.error||new Error('Storage operation aborted'))});
+}
+function saveRecord(r){return tx('readwrite',s=>s.put(r))}
+async function loadRecords(){try{if(!db)db=await openDB();const list=await tx('readonly',s=>s.getAll());const merged=new Map(list.map(r=>[r.id,r]));for(const r of recordings)if(!merged.has(r.id))merged.set(r.id,r);recordings=[...merged.values()].sort((a,b)=>b.createdAt-a.createdAt);dbUnavailable=false}catch{dbUnavailable=true;ui.libraryInfo.textContent='Browser storage unavailable. Recordings last only until this page closes.'}renderLibrary()}
+function sourceLabel(r){return [r.sources.screen?'Screen':'',r.sources.camera?'Camera':'',r.sources.mic?'Mic':'',r.sources.systemAudio?'Shared audio requested':''].filter(Boolean).join(' + ')}
+function button(label,fn,cls='small'){const el=document.createElement('button');el.textContent=label;el.className=cls;el.onclick=fn;return el}
+function renderLibrary(){
+  ui.recordings.replaceChildren();
+  if(!recordings.length){const div=document.createElement('div');div.className='empty';div.textContent='No recordings yet.';ui.recordings.append(div);return}
+  for(const rec of recordings){
+    const row=document.createElement('div');row.className='record';const info=document.createElement('div'),title=document.createElement('div'),meta=document.createElement('div');title.className='record-title';title.textContent=rec.title;meta.className='record-meta';meta.textContent=formatTime(rec.duration)+' · '+sizeText(rec.blob.size)+' · '+sourceLabel(rec);info.append(title,meta);
+    const actions=document.createElement('div');actions.className='actions';const locked=['starting','recording','paused','stopping'].includes(state);
+    const view=button('Review',()=>{if(!['ready','review'].includes(state))return;showReview(rec);message('Reviewing a local recording.');document.querySelector('.recorder').scrollIntoView({behavior:'smooth',block:'center'})});view.disabled=locked;
+    const save=button('Save',()=>download(rec));
+    const remove=button('Delete',async()=>{if(!confirm('Remove this recording from ClearCapture? Downloaded files are not affected.'))return;try{if(db)await tx('readwrite',s=>s.delete(rec.id));recordings=recordings.filter(r=>r.id!==rec.id);if(current?.id===rec.id){current=null;resetPreview();ui.timer.textContent='00:00';setState('ready');message('Recording removed from the local library.')}renderLibrary()}catch{message('Could not remove the local recording.','error')}},'small danger');remove.disabled=locked;
+    actions.append(view,save,remove);row.append(info,actions);ui.recordings.append(row)
+  }
+}
+async function rename(){
+  if(!current||savingTitle)return;
+  const title=ui.recordingName.value.trim()||current.title;ui.recordingName.value=title;if(title===current.title)return;
+  const renamed={...current,title};current=renamed;recordings=recordings.map(r=>r.id===renamed.id?renamed:r);savingTitle=true;try{await saveRecord(renamed)}catch{message('Name updated for this session only; browser storage is unavailable.','error')}finally{savingTitle=false;renderLibrary()}
+}
+for(const el of choices)el.addEventListener('change',updateSourceUI);
+ui.start.onclick=()=>{begin();renderLibrary()};ui.pause.onclick=pauseResume;ui.stop.onclick=stop;ui.mute.onclick=toggleMic;
+ui.new.onclick=()=>{current=null;resetPreview();ui.timer.textContent='00:00';setState('ready');message('Choose your sources to begin.');renderLibrary()};
+ui.recordingName.onchange=rename;ui.download.onclick=async()=>{if(!current)return;await rename();if(current)download(current)};
+ui.refresh.onclick=loadRecords;
+media?.addEventListener?.('devicechange',devices);devices();loadRecords();setState('ready');
+if(!supported)message('This browser does not support media recording in this context. Use Chrome or Edge on localhost or HTTPS.','error');
+window.addEventListener('beforeunload',event=>{if(active){event.preventDefault();event.returnValue=''}});
+</script>
+</body>
+</html>

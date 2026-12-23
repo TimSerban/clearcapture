@@ -10,6 +10,12 @@ Choose Screen, Camera, and Microphone independently. For silent video, disable b
 
 The camera is composited into the captured video when both Screen and Camera are selected. Shared tab or system audio depends on the browser and selected capture source. Your recordings remain in the browser's local storage or as downloaded files. Always download important recordings. Long recordings may use substantial memory; the browser determines available recording formats.
 
+## Virtual camera backgrounds
+
+Enable Camera and pick a background: original room, blur, studio blue, warm neutral, green screen, or your own JPEG/PNG/WebP image. The image is read on your device, and the effect is recorded into the video, including the camera inset when recording your screen. Choose the background before recording. Use good lighting for the best person-mask results; segmentation is not a guarantee of privacy.
+
+The optional background feature downloads Google MediaPipe Tasks Vision (pinned version 0.10.35) and its selfie segmentation model from jsDelivr and Google-hosted model files on first use. It runs inference in the browser; ClearCapture does not send camera frames or recordings to those services. Internet access is needed to fetch the assets if not cached. If the model fails to load, choose None to use normal recording; when an active effect fails, the recording stops rather than revealing an unprocessed camera view.
+
 ## Source
 
-The complete original implementation is in `index.html` and uses native browser media APIs. No external dependencies, servers, or service keys are required. The project does not copy Loom's interface or proprietary code.
+The complete original implementation is in `index.html` and uses native browser media APIs. Normal capture has no external dependencies or service keys. The optional virtual background feature uses MediaPipe. The project does not copy Loom's interface or proprietary code.
